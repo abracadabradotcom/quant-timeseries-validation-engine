@@ -1,0 +1,32 @@
+name: Bot Maestro Hyperliquid 24/7 (Auto-Live en la Nube con PC Apagado)
+
+on:
+  # Cron desactivado por seguridad: solo ejecución manual bajo demanda
+  workflow_dispatch: # Permite lanzarlo manualmente desde el móvil en GitHub
+
+jobs:
+  scan_and_trade_hyperliquid:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar librerías cuantitativas y SDK oficial de Hyperliquid
+        run: pip install pandas numpy hyperliquid-python-sdk eth-account
+
+      - name: Ejecutar Núcleo Donchian 4H (90/45) + Conector Hyperliquid L1 + Telegram
+        env:
+          CAPITAL_USD: "780.0"
+          RISK_USD_FIXED: "4.50"
+          MODO_EJECUCION: "DESACTIVADO_MANUAL"
+          HL_MASTER_WALLET_ADDRESS: ${{ secrets.HL_MASTER_WALLET_ADDRESS }}
+          HL_API_WALLET_ADDRESS: ${{ secrets.HL_API_WALLET_ADDRESS }}
+          HL_API_PRIVATE_KEY: ${{ secrets.HL_API_PRIVATE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot_maestro_24_7.py

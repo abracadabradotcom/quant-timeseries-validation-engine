@@ -1,0 +1,21 @@
+# Track only the core pipeline files; keep local datasets, keys, and scratch experiments untracked
+*
+!.gitignore
+!.env.example
+!README.md
+!requirements.txt
+!.github/
+!.github/workflows/
+!.github/workflows/bot_24_7_gratis.yml
+!data_loader.py
+!backtester.py
+!descargar_btc_historico_completo_2017_2026.py
+!descargar_funding_rates.py
+!buscador_estrategias_real_24_7.py
+!validacion_cientifica_6_anos_dsr.py
+!auditoria_final_14_ensayos_6y.py
+!auditoria_independiente_dsr_purged_wf.py
+!test_ciego_virgen_2022_2024.py
+!escaner_tiempo_real_binance.py
+!conector_hyperliquid.py
+!bot_maestro_24_7.py
